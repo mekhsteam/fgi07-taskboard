@@ -5,6 +5,16 @@
 (function () {
   'use strict';
 
+  // Базовый путь приложения: '' в корне домена и '/sales' и т. п., если приложение
+  // размещено в подпапке (хаб из нескольких MVP в одном контейнере).
+  const APP_BASE = (function () {
+    try {
+      const s = document.currentScript && document.currentScript.src;
+      if (s) return new URL(s).pathname.replace(/\/static\/app\.js$/, '');
+    } catch (e) {}
+    return '';
+  })();
+
   // ---------------------------------------------------------------- state
   let CONFIG = null;
   const state = {
@@ -189,7 +199,7 @@
     const o = opts || {};
     const init = { method: o.method || 'GET', credentials: 'same-origin', headers: {} };
     if (o.body !== undefined) { init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(o.body); }
-    const res = await fetch(path, init);
+    const res = await fetch(APP_BASE + path, init);
     let data = null;
     try { data = await res.json(); } catch (e) { data = null; }
     if (!res.ok) {
@@ -802,7 +812,7 @@
       if (f.indexOf('priority') >= 0) html += '<select class="select select-sm" data-change="filter-priority"><option value="">Любой приоритет</option>' + (CONFIG.app.priorities || []).map(function (p) { return '<option value="' + p.id + '" ' + (state.ui.priority === p.id ? 'selected' : '') + '>' + esc(p.label) + '</option>'; }).join('') + '</select>';
     }
     if (filtersActive()) html += '<button class="btn btn-sm btn-ghost" data-action="reset-filters">' + icon('x', 15) + ' Сбросить</button>';
-    if (can('export')) html += '<a class="btn btn-sm btn-outline" style="margin-left:auto" href="/api/export.csv" download>' + icon('download', 15) + ' Экспорт CSV</a>';
+    if (can('export')) html += '<a class="btn btn-sm btn-outline" style="margin-left:auto" href="' + APP_BASE + '/api/export.csv" download>' + icon('download', 15) + ' Экспорт CSV</a>';
     html += '</div>';
     return html;
   }
@@ -1098,7 +1108,7 @@
     return '<div class="wh-search"><div class="search-wrap">' + icon('search', 19) + '<input class="input" id="wh-search" data-live="wh-search" placeholder="Название, артикул или ячейка — например, A-01-2 или «кабель»" value="' + esc(state.ui.whQ) + '" autocomplete="off"></div>' +
       '<select class="select" data-change="wh-cat" style="width:auto;min-width:180px"><option value="">Все категории</option>' + cats.map(function (c) { return '<option value="' + esc(c) + '" ' + (state.ui.cat === c ? 'selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></div>' +
       '<div class="row-between" style="margin-bottom:12px"><div class="row" style="gap:8px">' + zoneChips + '</div>' +
-      '<div class="row" style="gap:10px">' + (can('export') ? '<a class="btn btn-sm btn-outline" href="/api/export.csv" download>' + icon('download', 15) + ' Экспорт остатков</a>' : '') +
+      '<div class="row" style="gap:10px">' + (can('export') ? '<a class="btn btn-sm btn-outline" href="' + APP_BASE + '/api/export.csv" download>' + icon('download', 15) + ' Экспорт остатков</a>' : '') +
       '<span class="muted small" id="wh-count">Найдено: <b>' + whFiltered().length + '</b> из ' + cat.length + '</span></div></div>' +
       '<div class="card"><div class="table-wrap" id="wh-results">' + renderWhResults() + '</div></div>';
   }
@@ -1293,7 +1303,7 @@
         '<div class="card card-pad"><h4 style="margin-bottom:10px">Карта статусов при переезде</h4>' +
           map.map(function (m) { return '<div style="padding:6px 0;font-size:13.5px"><b>' + m[0] + '</b><span class="map-arrow">→</span>' + m[1] + '</div>'; }).join('') + '</div>' +
         '<div class="card card-pad"><h4 style="margin-bottom:8px">Экспорт и сверка</h4><p class="muted small" style="margin-bottom:12px">Выгрузите задачи в CSV, чтобы сверить состав после переноса.</p>' +
-          '<a class="btn btn-outline" href="/api/export.csv" download>' + icon('download', 17) + ' Скачать CSV</a></div>' +
+          '<a class="btn btn-outline" href="' + APP_BASE + '/api/export.csv" download>' + icon('download', 17) + ' Скачать CSV</a></div>' +
       '</div></div>';
   }
 

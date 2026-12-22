@@ -51,3 +51,14 @@ python tests/api_smoke.py   # автономная проверка API: сер�
 - Вход под каждой ролью, разные наборы разделов и прав.
 - Сценарные проверки по ТЗ и ограничения прав на API (см. тетрадь FGIp07).
 - Адаптивная вёрстка (1440 px и 390 px).
+
+## Где посмотреть
+
+- Демо (Railway, хаб из пяти MVP): https://fgi07-hub-production.up.railway.app/board/
+- Зеркало для локальной проверки (Back4App Containers, временная ссылка): https://fgi07trackershub-3mi4wy3b.back4.app/board/
+- Исходный код: https://github.com/mekhsteam/fgi07-taskboard
+- Хаб целиком: https://github.com/mekhsteam/fgi07-trackers-hub
+
+Примечание: домены `*.up.railway.app` в локальной сети автора блокируются провайдером (SNI),
+поэтому публичная работоспособность Railway подтверждена внешними узлами check-host.net,
+а временное зеркало Back4App открывается локально.
